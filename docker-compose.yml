@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+
+  backend:
+    build: ./offredemplois
+    container_name: spring_backend
+    ports:
+      - "8080:8080"
+
+  admin:
+    build: ./Admin
+    container_name: angular_admin
+    ports:
+      - "4201:80"
+    depends_on:
+      - backend
+
+  front:
+    build: ./front
+    container_name: angular_front
+    ports:
+      - "4200:80"
+    depends_on:
+      - backend
